@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<title>ch9-2使用CSS製作多層級選單(漸層圓角版)</title>
+<meta charset="utf-8">
+<style>
+ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none; 
+}
+.menu {
+    font-family: '標楷體';
+    font-size: 20px;
+}
+.menu > li {
+    float: left;
+    margin-right: 4px;
+}
+.menu li {
+    position: relative;
+    padding: 0px;
+    min-width: 120px;
+    white-space: nowrap;
+}
+.menu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 3%;
+    transition: all 0.2s ease;
+}
+
+.menu > li > a {
+    background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
+    border: 2px solid #0284c7;
+    color: #0c4a6e;
+    font-weight: bold;
+}
+.menu > li > a:hover {
+    background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 100%);
+    color: #082f49;
+}
+
+.menu ul > li > a {
+    background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%);
+    border: 2px solid #0369a1;
+    color: #075985;
+}
+.menu ul > li > a:hover {
+    background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
+    color: #0c4a6e;
+}
+
+.menu ul ul > li > a {
+    background: linear-gradient(180deg, #ecfeff 0%, #a5f3fc 100%);
+    border: 2px solid #0e7490;
+    color: #155e75;
+}
+.menu ul ul > li > a:hover {
+    background: linear-gradient(180deg, #cffafe 0%, #67e8f9 100%);
+    color: #164e63;
+}
+
+/* 修改這裡：將原本的 top: 130%; 改為 top: 100%; 即可完全消除間隙 */
+.menu ul {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    display: none;
+}
+
+.menu ul li > ul {
+    z-index: 20;
+    top: 35%;
+    left: 95%;
+}
+
+.menu li:hover > ul {
+    display: block;
+}
+</style>
+</head>
+<body>
+<ul class="menu">
+    <li><a href="#">高雄景點</a>
+        <ul>
+            <li><a href="#">85大樓</a></li>
+            <li><a href="#">愛河灣</a></li>
+            <li><a href="#">瑞峰夜市</a></li>
+        </ul>
+    </li>
+    <li><a href="#">嘉義景點</a>
+        <ul>
+            <li><a href="#">臺灣花磚博物館</a></li>
+            <li><a href="#">阿里山國家森林</a></li>
+            <li><a href="#">奮起湖老街</a></li>
+        </ul>
+    </li>
+    <li><a href="#">台南景點</a>
+        <ul>
+            <li><a href="#">漁光島</a></li>
+            <li><a href="#">井仔腳瓦盤鹽田</a></li>
+            <li><a href="#">台南小吃>></a>
+                <ul>
+                    <li><a href="#">牛肉湯</a></li>
+                    <li><a href="#">蝦捲</a></li>
+                    <li><a href="#">碗粿</a></li>
+                    <li><a href="#">棺材板</a></li>
+                    <li><a href="#">鱔魚意麵</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+</body>
+</html>
